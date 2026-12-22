@@ -858,6 +858,22 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 #sitephotos figure{border-radius:12px;overflow:hidden}
 #sitephotos figure img{border-radius:0}
 </style>
+<style id="contact-photo-swipe-fix">
+/* Contact photo centered above QR boxes */
+.contact-band .contact-qr-column{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.contact-band .contact-photo{width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto}
+.contact-band .contact-qr-column .contact-qr-group{width:100%}
+@media(max-width:700px){
+ .contact-band .contact-qr-column{grid-row:3;width:100%}
+ .contact-band .contact-photo{width:96px;height:96px}
+}
+/* Dark, clear panorama swipe indicator */
+.line-band .swipe-hint{display:block!important;width:fit-content;max-width:calc(100% - 24px);margin:10px auto 0;padding:8px 18px;border-radius:999px;background:#0f172a;color:#fff!important;font-size:15px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.35)}
+.line-band__scroll{scrollbar-color:#334155 #e2e8f0;scrollbar-width:auto}
+.line-band__scroll::-webkit-scrollbar{height:10px}
+.line-band__scroll::-webkit-scrollbar-track{background:#e2e8f0;border-radius:999px}
+.line-band__scroll::-webkit-scrollbar-thumb{background:#334155;border-radius:999px}
+</style>
 </head>
 <body>
 <header class="site">
@@ -1053,7 +1069,7 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 <div class="wrap">
 <div class="contact-layout">
 <div class="contact-copy">
-<img alt="Mohamed Gamal" decoding="async" height="96" loading="lazy" src="img-mohamed.webp" style="width:96px;height:96px;object-fit:cover;border-radius:50%;display:block;margin-bottom:14px" width="96"/>
+
 <h2 data-i18n="contactTitle">Tell me about your project</h2>
 <p class="sub" data-i18n="contactSub">Send the location, planned capacity and current stage on WhatsApp, and we start from there.</p>
 <div aria-label="Contact links" class="cards contact-actions">
@@ -1063,8 +1079,8 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 <a aria-label="View LinkedIn profile" class="ccard contact-action" href="https://www.linkedin.com/in/mohamed-gamal-abu-issa/" rel="noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"></path><circle cx="5" cy="5" r="1"></circle></svg><span>LinkedIn</span></a>
 </div>
 </div>
-<div class="contact-qr-group"><div class="contact-qr"><h3>Scan to save my contact</h3><img alt="QR code to save contact" class="qr-image" decoding="async" height="770" id="contactQr" loading="lazy" src="contact-qr.png" width="770"/><p>Scan this QR code with your phone camera to save the contact details.</p></div><div class="contact-qr"><h3>WeChat</h3><img alt="WeChat QR code" class="qr-image" decoding="async" height="770" id="wechatQr" loading="lazy" src="wechat-qr.png" width="770"/><p>Scan to add me on WeChat.</p></div></div>
-</div>
+<div class="contact-qr-column"><img alt="Mohamed Gamal" class="contact-photo" decoding="async" height="110" loading="lazy" src="img-mohamed.webp" width="110"/><div class="contact-qr-group"><div class="contact-qr"><h3>Scan to save my contact</h3><img alt="QR code to save contact" class="qr-image" decoding="async" height="770" id="contactQr" loading="lazy" src="contact-qr.png" width="770"/><p>Scan this QR code with your phone camera to save the contact details.</p></div><div class="contact-qr"><h3>WeChat</h3><img alt="WeChat QR code" class="qr-image" decoding="async" height="770" id="wechatQr" loading="lazy" src="wechat-qr.png" width="770"/><p>Scan to add me on WeChat.</p></div></div>
+</div></div>
 </div>
 </div>
 </main>
@@ -1621,5 +1637,15 @@ img.brand-avatar{display:block;object-fit:cover;object-position:50% 20%;backgrou
 <script id="stage-swap-js">
 (function(){var stage=document.getElementById('legacyStage');if(!stage)return;var svg=stage.querySelector(':scope > svg');var count=stage.querySelector('.legacy-count');var photos=[].slice.call(stage.querySelectorAll('.stage-photo'));if(!svg||!photos.length)return;var big=document.createElement('img');big.className='stage-big-photo';big.alt=photos[0].alt||'';big.src=photos[0].getAttribute('src');stage.insertBefore(big,svg);var last=-1;function sync(){var n=count?parseInt(count.textContent,10):1;if(!n||n<1||n>photos.length)n=1;if(n===last)return;last=n;big.src=photos[n-1].getAttribute('src');big.alt=photos[n-1].alt||''}sync();setInterval(sync,200);if(count&&window.MutationObserver)new MutationObserver(sync).observe(count,{childList:true,characterData:true,subtree:true});})();
 </script>
+<style id="stage-mobile-fix">
+@media(max-width:700px){
+#process .legacy-stage{padding:14px;overflow:hidden}
+#process .stage-big-photo{height:220px;width:100%;object-fit:contain;margin:0 0 10px}
+#process .legacy-stage>svg{position:static!important;top:auto!important;inset-inline:auto!important;width:100%!important;height:110px!important;max-height:110px!important;margin:0 0 10px;display:block;border-radius:12px;background:#dcebfb}
+#process .legacy-segs{margin:0 0 10px}
+#process .legacy-carousel{padding-bottom:86px}
+#process .legacy-controls{margin-top:14px;position:relative;z-index:2}
+}
+</style>
 </body>
 </html>
