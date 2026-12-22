@@ -874,6 +874,16 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 .line-band__scroll::-webkit-scrollbar-track{background:#e2e8f0;border-radius:999px}
 .line-band__scroll::-webkit-scrollbar-thumb{background:#334155;border-radius:999px}
 </style>
+
+<style id="stats-icon-mobile-polish">
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:transparent;border:0;margin-top:34px}
+.stats .stat{min-width:0;border:1px solid var(--hero-line);border-radius:12px;padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.stats .stat b{display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.15;white-space:nowrap}
+.stats .stat-icon-value{font:inherit;color:inherit}
+.stats .stat span:not(.stat-icon-value){display:block;line-height:1.5}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.stats .stat{padding:15px 10px}.stats .stat:last-child{grid-column:1/-1}.stats .stat b{font-size:30px;gap:7px}.stats .stat span:not(.stat-icon-value){font-size:13px}}
+@media(max-width:380px){.stats{grid-template-columns:1fr!important}.stats .stat:last-child{grid-column:auto}}
+</style>
 </head>
 <body>
 <header class="site">
@@ -925,9 +935,9 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 <figcaption>A typical instant noodle line, from flour handling to carton palletizing.</figcaption>
 </figure>
 <div class="stats">
-<div class="stat"><b>15+</b><span data-i18n="stat1">Years in instant noodle manufacturing</span></div>
-<div class="stat"><b>12+</b><span data-i18n="stat2">Instant noodle production lines installed</span></div>
-<div class="stat"><b>7</b><span data-i18n="stat3">Factory projects: 5 delivered · 2 under construction</span></div>
+<div class="stat"><b>🏭 <span class="stat-icon-value">15+</span></b><span data-i18n="stat1">Years in instant noodle manufacturing</span></div>
+<div class="stat"><b>⚙️ <span class="stat-icon-value">12+</span></b><span data-i18n="stat2">Instant noodle production lines installed</span></div>
+<div class="stat"><b>🏗️ <span class="stat-icon-value">7</span></b><span data-i18n="stat3">Factory projects: 5 delivered · 2 under construction</span></div>
 </div>
 </div>
 </div>
