@@ -838,7 +838,27 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 .projects .proj:has(img) .body{flex:1!important;width:auto!important;align-self:center}
 }
 </style>
-<style id="photo-groups">.photo-group-title{font-size:21px;margin:28px 0 14px;color:var(--ink)}#sitephotos .sitephotos{margin-bottom:8px}#sitephotos .sitephotos.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}#sitephotos figure{display:flex;flex-direction:column}#sitephotos figcaption{min-height:42px}@media(max-width:800px){#sitephotos .sitephotos.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}#sitephotos figcaption{min-height:38px}}</style><style id="photo-slot">.photo-slot-box{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:12px;background:var(--surface)}</style><style id="sld-fit">#sitephotos figure img[src*="elec-00"]{object-fit:contain!important;background:#0b1220}</style></head>
+<style id="photo-groups">.photo-group-title{font-size:21px;margin:28px 0 14px;color:var(--ink)}#sitephotos .sitephotos{margin-bottom:8px}#sitephotos .sitephotos.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}#sitephotos figure{display:flex;flex-direction:column}#sitephotos figcaption{min-height:42px}@media(max-width:800px){#sitephotos .sitephotos.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}#sitephotos figcaption{min-height:38px}}</style><style id="photo-slot">.photo-slot-box{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:12px;background:var(--surface)}</style><style id="sld-fit">#sitephotos figure img[src*="elec-00"]{object-fit:contain!important;background:#0b1220}</style>
+<style id="wechat-qr-layout">
+.contact-band .contact-layout{grid-template-columns:minmax(0,1fr) 452px;}
+.contact-band .contact-qr-group{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;}
+.contact-band .contact-qr-group .contact-qr{height:100%;box-sizing:border-box;}
+@media(max-width:900px){.contact-band .contact-layout{grid-template-columns:minmax(0,1fr);} .contact-band .contact-qr-group{max-width:452px;margin:0 auto;width:100%;}}
+@media(max-width:700px){
+ .contact-band .contact-qr-group{grid-row:3;grid-template-columns:1fr 1fr;gap:10px;}
+ .contact-band .contact-qr-group .contact-qr{display:block;padding:12px 8px;text-align:center;}
+ .contact-band .contact-qr-group .contact-qr h3{margin:0 0 8px;font-size:13px;}
+ .contact-band .contact-qr-group .contact-qr .qr-image{width:96px;height:96px;margin:0 auto;padding:5px;}
+ .contact-band .contact-qr-group .contact-qr p{margin:8px 0 0;font-size:11px;}
+}
+@media(max-width:380px){.contact-band .contact-qr-group .contact-qr .qr-image{width:82px;height:82px;}}
+</style>
+<style id="gold-top-cards">/* Unified gold top stripe on all cards (top only) */
+.risk-card,.lesson-card,.manufacturing-grid article,.svc-card,.work-send,.work-step,.proj,.faq-item,.ccard,.contact-qr,#process .legacy-st,.intl-machine-card,.about-facts,.intl-highlight,.changes,#sitephotos figure{border-top:4px solid var(--accent)!important}
+#sitephotos figure{border-radius:12px;overflow:hidden}
+#sitephotos figure img{border-radius:0}
+</style>
+</head>
 <body>
 <header class="site">
 <div class="wrap bar">
@@ -1043,7 +1063,7 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
 <a aria-label="View LinkedIn profile" class="ccard contact-action" href="https://www.linkedin.com/in/mohamed-gamal-abu-issa/" rel="noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"></path><circle cx="5" cy="5" r="1"></circle></svg><span>LinkedIn</span></a>
 </div>
 </div>
-<div class="contact-qr"><h3>امسح لحفظ بيانات التواصل</h3><img alt="رمز QR لحفظ بيانات التواصل" class="qr-image" decoding="async" height="770" id="contactQr" loading="lazy" src="contact-qr.png" width="770"/><p>امسح رمز QR بكاميرا هاتفك لحفظ بيانات التواصل.</p></div>
+<div class="contact-qr-group"><div class="contact-qr"><h3>امسح لحفظ بيانات التواصل</h3><img alt="رمز QR لحفظ بيانات التواصل" class="qr-image" decoding="async" height="770" id="contactQr" loading="lazy" src="contact-qr.png" width="770"/><p>امسح رمز QR بكاميرا هاتفك لحفظ بيانات التواصل.</p></div><div class="contact-qr"><h3>WeChat</h3><img alt="رمز QR لإضافتي على WeChat" class="qr-image" decoding="async" height="770" id="wechatQr" loading="lazy" src="wechat-qr.png" width="770"/><p>امسح للإضافة على WeChat.</p></div></div>
 </div>
 </div>
 </div>
@@ -1481,7 +1501,7 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
   }
   var modal=document.getElementById('mediaModal'),modalImg=document.getElementById('mediaModalImage');
   function openImage(img){if(!img||!img.src)return;modalImg.src=img.src;modal.classList.add('open')}
-  ['contactQr','legacyInfographic'].forEach(function(id){
+  ['contactQr','wechatQr','legacyInfographic'].forEach(function(id){
     var img=document.getElementById(id);if(img)img.addEventListener('click',function(){openImage(img)});
   });
   if(modal){
@@ -1492,7 +1512,7 @@ header.site nav.main a{white-space:nowrap!important;font-size:13.5px!important;p
   if(avatar)avatar.addEventListener('error',function(){avatar.style.display='none'});
   var save=document.getElementById('saveContactBtn');
   if(save)save.addEventListener('click',function(){
-    var a=document.createElement('a');a.href='Mohamed-Gamal-Abu-Issa.vcf';a.download='Mohamed-Gamal.vcf';
+    var a=document.createElement('a');a.href='Mohamed-Gamal.vcf';a.download='Mohamed-Gamal.vcf';
     document.body.appendChild(a);a.click();a.remove();
   });
 })();
